@@ -28,6 +28,10 @@
   .nota{color:var(--grafite);font-size:15px}
   footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--linha);color:var(--cinza);font-size:15px}
   footer a{color:var(--toga)}
+  .rot{font-weight:600;margin:20px 0 6px}
+  .bloco{position:relative;background:var(--carvao);color:var(--marmore)}
+  .bloco pre{margin:0;padding:16px 16px 16px;white-space:pre-wrap;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+  .copiar{position:absolute;top:8px;right:8px;background:var(--marmore);color:var(--carvao);border:0;font:600 13px 'Public Sans',sans-serif;padding:6px 10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -57,9 +61,79 @@
 <li>Selecione os 5 arquivos <b>.zip</b> de uma vez e clique em <b>Fazer upload</b>.</li>
 <li>Confira na aba <b>Skills</b> se as 5 aparecem.</li>
 </ol>
-<p class="nota">Se baixou o arquivo único, abra-o primeiro: dentro estão os 5 .zip. Não abra os 5 .zip das skills.</p>
+<p class="nota">Baixou o arquivo único? Extraia (Windows: botão direito &gt; Extrair tudo; Mac: dois cliques, e o Safari já faz sozinho). Dentro estão os 5 .zip: são eles que você envia. Não extraia os 5.</p>
+<p class="nota">Ficou com pastas em vez de .zip? Envie o arquivo SKILL.md de dentro de cada pasta, um por vez, no mesmo botão Fazer upload de plugin.</p>
+
+<h2>O CLAUDE.md do escritório</h2>
+<p class="rot">Modelo de CLAUDE.md (troque o que está entre colchetes)</p>
+<div class="bloco"><button type="button" class="copiar">Copiar</button><pre># CLAUDE.md do [NOME DO ESCRITÓRIO]
+
+## Quem somos
+Escritório [NOME], em [CIDADE/UF]. Atuamos principalmente em [ÁREA].
+Os casos mais comuns são [TIPOS DE AÇÃO OU ATENDIMENTO].
+Equipe: [sócios, associados, estagiários, administrativo].
+
+## Como escrevemos
+1. [REGRA 1, por exemplo: frases curtas, um argumento por parágrafo]
+2. [REGRA 2, por exemplo: citar o dispositivo com o texto vigente]
+3. [REGRA 3, por exemplo: fechar cada capítulo com o pedido correspondente]
+
+## O que você nunca faz
+1. Nunca cita julgado sem o link do site do tribunal. Julgado sem link
+   vai marcado como NÃO VERIFICADO.
+2. Nunca decide estratégia sozinha. Toda decisão de mérito é do advogado.
+3. Nunca faz a peça inteira de uma vez. Trabalha por etapas e espera
+   aprovação antes de seguir.
+
+## Como trabalhamos
+- Cada caso tem a própria pasta: [CLIENTE]/[CASO].
+- Ao fim de cada etapa, registre num arquivo do caso o que foi decidido,
+  o que está pendente e por quê.
+- Se não tiver certeza de algo, pergunte antes de fazer.
+- Na primeira resposta de cada conversa, comece com:
+  &quot;Regras do [NOME DO ESCRITÓRIO] carregadas.&quot;</pre></div>
+<h2>O fluxo no seu caso</h2>
+<p class="rot">1. Entender o caso (skill 1, cerca de 12 minutos)</p>
+<div class="bloco"><button type="button" class="copiar">Copiar</button><pre>Use a skill de análise de autos nos documentos da pasta [NOME DA PASTA DO CASO].
+Faça só as fases 1 a 5. Indique a página de cada informação.</pre></div>
+<p class="rot">2. Jurisprudência (skill 2, cerca de 15 minutos)</p>
+<div class="bloco"><button type="button" class="copiar">Copiar</button><pre>[ESCOPO: completa] Pesquise a tese [SUA TESE] no [TRIBUNAL], últimos 2 anos.
+Um tribunal só. No máximo 3 julgados a favor e 2 contra, sem matriz dos
+outros tribunais. Todo julgado com link; sem link, NÃO VERIFICADO.</pre></div>
+<p class="rot">3. Um tópico da peça (skill 3, cerca de 12 minutos)</p>
+<div class="bloco"><button type="button" class="copiar">Copiar</button><pre>[ENTRADA: do-zero] Peça: [TIPO, por exemplo contestação]. Represento [AUTOR/RÉU].
+Use a análise e a pesquisa que já estão nesta conversa. Não repita a coleta
+nem a pesquisa e não faça perguntas de qualificação.
+Redija só o tópico [NOME DO TÓPICO, por exemplo &quot;Do ônus da prova&quot;].</pre></div>
+<p class="rot">4. Red Team (prompt básico, cerca de 7 minutos)</p>
+<div class="bloco"><button type="button" class="copiar">Copiar</button><pre>Faça o Red Team deste tópico, como advogado da parte contrária.
+Liste, em ordem de perigo, o que você atacaria: fato sem documento,
+tese fraca, jurisprudência contrária. Não conserte nada: só aponte,
+com o trecho exato.</pre></div>
+<p class="rot">5. Conferência (skill 5, cerca de 7 minutos)</p>
+<div class="bloco"><button type="button" class="copiar">Copiar</button><pre>Use a skill de revisão de petições neste tópico, só nos critérios 3 a 6
+(coerência, argumentação, legislação e jurisprudência, escrita).
+Não dê nota geral: é um tópico, não a petição inteira.</pre></div>
+<p class="rot">Para fechar, peça:</p>
+<div class="bloco"><button type="button" class="copiar">Copiar</button><pre>Aplique só as correções [NÚMEROS DAS CORREÇÕES QUE VOCÊ ACEITOU] e salve
+o tópico final em Word na pasta do caso.</pre></div>
+<p class="rot">1 a 3. Auditoria (skill 4)</p>
+<div class="bloco"><button type="button" class="copiar">Copiar</button><pre>Use a skill de auditoria de contratos no arquivo [NOME DO CONTRATO].
+Meu cliente é o [CONTRATANTE/CONTRATADO].</pre></div>
+<p class="rot">4. Red Team do contrato</p>
+<div class="bloco"><button type="button" class="copiar">Copiar</button><pre>Faça o Red Team deste contrato, como advogado da outra parte. Liste, em
+ordem de perigo, as cláusulas que você exploraria contra o meu cliente.
+Não conserte nada: só aponte, com o trecho exato.</pre></div>
+<p class="rot">5. A cláusula mais perigosa</p>
+<div class="bloco"><button type="button" class="copiar">Copiar</button><pre>Reescreva só a cláusula mais perigosa, do jeito que protege o meu cliente,
+explique a mudança em três linhas e salve em Word na pasta do contrato.</pre></div>
 
 <footer><b>Matheus de Souza Solano Borges</b><br>WhatsApp: <a href="https://wa.me/5524998477716">(24) 99847-7716</a><br>E-mail: <a href="mailto:matheus@snnadv.com.br">matheus@snnadv.com.br</a><br>Instagram: <a href="https://instagram.com/matheus.solano_">@matheus.solano_</a></footer>
 </main>
+<script>
+document.querySelectorAll('.copiar').forEach(b=>b.addEventListener('click',()=>{
+  navigator.clipboard.writeText(b.nextElementSibling.textContent).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)});
+}));
+</script>
 </body>
 </html>
